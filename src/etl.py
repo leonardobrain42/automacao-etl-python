@@ -9,15 +9,17 @@ OUTPUT_PARQUET = Path("output/vendas.parquet")
 OUTPUT_PDF = Path("output/resumo.pdf")
 
 def process_file(file_path: Path):
-    df = read_file(file_path)
-    df = transform(df)
+    df_new = read_file(file_path)
+    df_new = transform(df_new)
 
     if OUTPUT_PARQUET.exists():
-        existing = pd.read_parquet(OUTPUT_PARQUET)
-        df = pd.concat([existing, df]).drop_duplicates()
+        df_existing = pd.read_parquet(OUTPUT_PARQUET)
+        df_final = pd.concat([df_existing, df_new]).drop_duplicates()
+    else:
+        df_final = df_new
 
-    save_parquet(df, OUTPUT_PARQUET)
-    generate_pdf(df, OUTPUT_PDF)
+    save_parquet(df_final, OUTPUT_PARQUET)
+    generate_pdf(df_final, OUTPUT_PDF)
 
 if __name__ == "__main__":
     from watcher import start_watching

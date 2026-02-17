@@ -2,12 +2,16 @@ import pandas as pd
 import re
 from schema import COLUMN_MAPPING, REQUIRED_COLUMNS
 
+import logging
+logger = logging.getLogger(__name__)
+
 def normalize_columns(df: pd.DataFrame) -> pd.DataFrame:
     df = df.rename(columns=lambda c: COLUMN_MAPPING.get(c, c))
     return df
 
 def clean_currency(value):
     if pd.isna(value):
+        logger.warning("Valor monetário nulo encontrado")
         return None
     value = re.sub(r"[R$\s]", "", str(value))
     # Caso brasileiro: 1.234,56
@@ -16,7 +20,11 @@ def clean_currency(value):
     # Caso americano: 1,234.56
     elif "," in value and value.count(",") == 1:
         value = value.replace(",", ".")
-    return float(value)
+    try:
+        return float(value)
+    except ValueError:
+        logger.error(f"Falha ao converter valor monetário: {value}")
+        return None
 
 def transform(df: pd.DataFrame) -> pd.DataFrame:
     df = normalize_columns(df)

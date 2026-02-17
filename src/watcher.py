@@ -1,7 +1,7 @@
 from watchdog.observers import Observer
 from watchdog.events import FileSystemEventHandler
 from pathlib import Path
-from etl import process_file
+from src.etl import process_file
 
 import logging
 logger = logging.getLogger(__name__)

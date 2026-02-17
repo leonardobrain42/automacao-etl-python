@@ -1,12 +1,12 @@
 from pathlib import Path
 import pandas as pd
-from extractor import read_file
-from transformer import transform
-from loader import save_parquet
-from report import generate_pdf
+from src.extractor import read_file
+from src.transformer import transform
+from src.loader import save_parquet
+from src.report import generate_pdf
 
 import logging
-from logging_config import setup_logging
+from src.logging_config import setup_logging
 
 setup_logging()
 logger = logging.getLogger(__name__)
@@ -33,5 +33,5 @@ def process_file(file_path: Path):
     logger.info(f"Processamento finalizado: {file_path.name}")
 
 if __name__ == "__main__":
-    from watcher import start_watching
+    from src.watcher import start_watching
     start_watching(Path("input"))

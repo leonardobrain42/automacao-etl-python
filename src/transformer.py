@@ -1,6 +1,6 @@
 import pandas as pd
 import re
-from schema import COLUMN_MAPPING, REQUIRED_COLUMNS
+from src.schema import COLUMN_MAPPING, REQUIRED_COLUMNS
 
 import logging
 logger = logging.getLogger(__name__)
